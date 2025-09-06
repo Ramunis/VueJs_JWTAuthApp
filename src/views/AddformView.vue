@@ -71,7 +71,7 @@ export default {
      
         onMounted(async () => {
             var tokenKey = "accessToken";
-            const token = sessionStorage.getItem(tokenKey);
+            const token = localStorage.getItem(tokenKey);
 
             if (token==null) {
                 alert("Access Denied!");
@@ -84,7 +84,7 @@ export default {
      const submit = async () => {
 
         var tokenKey = "accessToken";
-        const token = sessionStorage.getItem(tokenKey);
+        const token = localStorage.getItem(tokenKey);
         if (token == null) {
             alert('Access Denied!');
         }

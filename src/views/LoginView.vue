@@ -13,7 +13,10 @@
 </template>
 
 <script lang="ts">
+import {onMounted, ref} from 'vue';
+import {useStore} from "vuex";
 import {reactive} from 'vue';
+import {computed} from 'vue';
 import {useRouter} from "vue-router";
 
 export default {
@@ -39,7 +42,9 @@ export default {
          // получаем данные
          const data = await response.json();
          //alert(data.username);
-          sessionStorage.setItem(tokenKey, data.access_token);
+          localStorage.setItem(tokenKey, data.access_token);
+
+         
 
         await router.push('/');
          }

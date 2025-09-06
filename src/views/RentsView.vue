@@ -38,7 +38,7 @@
     </body>
 </template>
 
-<script lang="ts">
+<script>
 import {useStore} from "vuex";
 import {computed} from 'vue';
 

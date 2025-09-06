@@ -72,19 +72,20 @@ export default {
 
         const message = ref('You are not auth!');
         const store = useStore();
-        const auth = computed(()=> store.state.isauth)
+        const auth = computed(()=> store.state.authentication)
         let un = computed(()=> store.state.username)
         let name = computed(()=> store.state.name)
         let surname = computed(()=> store.state.surname)
         let city = computed(()=> store.state.city)
         let email = computed(()=> store.state.email)
         let phone = computed(()=> store.state.phone)
+       
 
          const router = useRouter()
 
         onMounted(async () => {
             var tokenKey = "accessToken";
-            const token = sessionStorage.getItem(tokenKey);
+            const token = localStorage.getItem(tokenKey);
 
             try {
               const response = await fetch('https://localhost:7137/api/data', {
@@ -100,16 +101,9 @@ export default {
 
         message.value = "Welcome " +content.username;
 
-
-
-
         await store.dispatch('setAuth',true);
-        store.commit('SET_USERNAME', content.username);
-        store.commit('SET_NAME', content.name);
-        store.commit('SET_SURNAME', content.surname);
-        store.commit('SET_CITY', content.city);
-        store.commit('SET_EMAIL', content.email);
-        store.commit('SET_PHONE', content.phone);
+        
+     
 
             } catch (e) {
                await store.dispatch('setAuth',false);

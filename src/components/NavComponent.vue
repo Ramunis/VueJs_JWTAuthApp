@@ -26,6 +26,9 @@
           <li class="nav-item">
             <a class="nav-link" aria-current="page" href="/logout" @click="logout">Logout</a>
           </li>
+          <li class="nav-item">
+            <a style="color: yellow;">Hello {{authname}}</a>
+          </li>
          
         </ul>
        
@@ -45,7 +48,11 @@ export default {
       const store = useStore();
 
 
-      const auth = computed(()=> store.state.isauth)
+      const auth = computed(()=> store.state.authentication)
+
+      const authname = computed(()=> store.state.username)
+
+      console.log(authname)
 
       const logout = async () => {
 
@@ -62,6 +69,7 @@ export default {
 
       return {
         auth,
+        authname,
         logout
       }
 
